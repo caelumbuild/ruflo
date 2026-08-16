@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "name": "caelum-engineering-harness-v1",
+  "topology": "hierarchical",
+  "strategy": "specialized",
+  "max_active_roles": 5,
+  "parallelism": {
+    "default": false,
+    "allowed_when_independent": true,
+    "rule": "Never fan out multiple agents to answer the same repository or architecture question."
+  },
+  "roles": {
+    "repo-scout": {
+      "write": false,
+      "purpose": "narrow repository reconnaissance and evidence collection",
+      "input_token_target": 12000,
+      "output_token_target": 2000
+    },
+    "architecture-reviewer": {
+      "write": false,
+      "purpose": "authority-boundary and reuse decision",
+      "input_token_target": 10000,
+      "output_token_target": 2500,
+      "escalate_on": [
+        "new persistence source of truth",
+        "domain authority change",
+        "state transition semantic change",
+        "permission or security boundary",
+        "compliance authority",
+        "cross-capability semantic conflict",
+        "irreversible migration"
+      ]
+    },
+    "implementer": {
+      "write": true,
+      "purpose": "smallest coherent implementation of approved architecture",
+      "input_token_target": 14000,
+      "output_token_target": 2000
+    },
+    "verifier": {
+      "write": false,
+      "purpose": "local targeted and regression verification",
+      "input_token_target": 6000,
+      "output_token_target": 1500
+    },
+    "adversarial-reviewer": {
+      "write": false,
+      "purpose": "final diff and governance review",
+      "input_token_target": 10000,
+      "output_token_target": 2000
+    }
+  },
+  "memory": {
+    "retrieve_first": true,
+    "verify_stale_facts": true,
+    "store_only": [
+      "accepted architecture decisions",
+      "verified repository facts",
+      "successful verification commands",
+      "known recurring governance boundaries"
+    ],
+    "never_treat_memory_as_authority": true
+  },
+  "verification": {
+    "local_first": true,
+    "order": [
+      "targeted tests",
+      "affected integration tests",
+      "repository governance freshness checks",
+      "broader regression when justified"
+    ],
+    "ci_push_loop": false
+  },
+  "completion_requires": [
+    "architecture decision",
+    "authoritative evidence",
+    "changed files",
+    "tests actually run with exact results",
+    "unresolved risks",
+    "escalation status",
+    "phase handoff"
+  ]
+}
